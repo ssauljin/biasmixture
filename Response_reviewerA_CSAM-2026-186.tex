@@ -96,7 +96,7 @@
 
 \setlength{\droptitle}{-3em}
 
-  \title{Response to the comments on ``A multivariate extension of size-biased mixtures and its estimation using a penalized EM algorithm'' (CSAM-2026-186)}
+  \title{Response to the comments on ``A multivariate extension of size-biased mixtures and its estimation using a penalized EM algorithm'' (CSAM-2026-186) - Reviewer A}
     \pretitle{\vspace{\droptitle}\centering\Large}
   \posttitle{\par}
     \author{}
@@ -111,56 +111,8 @@
 \maketitle
 
 %% ==================================================================
-%% Editor (source: CSAM-2026-186_Editor_.pdf)
-%% ==================================================================
-\section{Response to the Editor}
-
-This manuscript presents an interesting extension of size-biased mixture models to the multivariate setting. I appreciate the unified methodological framework, the derivations of various dependence measures, and the application to insurance loss data. In addition to the constructive comments provided by the reviewer, I have the following methodological concerns and suggestions.
-
-\tbr
-
-{\large\textbf{Main concerns}:}
-
-\begin{enumerate}
-
-%% ---- Editor, Comment 1 ----
-\item I share the reviewer's concern regarding the mathematical validity of the penalized log-likelihood in Equation (4.2). In particular, it is unclear whether the proposed mixture weight update constitutes a valid maximization of the corresponding Q-function when the expected component membership count is smaller than the penalty threshold. The authors should provide further mathematical justification for the proposed component elimination procedure and clarify the convergence properties of the resulting algorithm.
-
-\tbr
-
-%% ---- Editor, Comment 2 ----
-\item Given that the penalized EM algorithm is one of the main methodological contributions of this manuscript, I believe a simulation study would be valuable. Although Section 5 presents simulated observations from the fitted models, these do not directly evaluate the performance of the proposed estimation procedure. A simulation study considering a few representative scenarios with known parameter values, different sample sizes, and varying numbers of mixture components would help demonstrate parameter recovery and the effectiveness of the penalization procedure. A comparison with the classical EM algorithm would also be informative.
-
-\tbr
-
-%% ---- Editor, Comment 3 ----
-\item The results in Table 4 deserve further discussion. All three proposed models underestimate the empirical Spearman's rho and Kendall's tau, with the SBtLN model exhibiting the largest discrepancy despite having the lowest BIC. Given the emphasis on multivariate dependence modeling, it would be helpful to discuss the potential reasons for these discrepancies and the trade-off between model parsimony and dependence modeling performance. A more quantitative comparison with the copula-based models, if feasible, would also strengthen the empirical application.
-
-\tbr
-
-%% ---- Editor, Comment 4 ----
-\item Several parameter update equations in Section 4.1 appear to contain inconsistencies in the summation over observations. For example, the denominator of the Erlang scale parameter update contains a factor of n while retaining an unsummed observation index. The authors should carefully verify these expressions and ensure that they are consistent with the numerical implementation. In addition, the convergence criterion in Algorithm 1 should consider changes in the mixture weights, particularly because component selection is a primary objective of the proposed algorithm.
-
-\tbr
-
-%% ---- Editor, Comment 5 ----
-\item I would encourage the authors to expand the discussion of the practical limitations of the proposed framework, particularly its asymptotic upper-tail independence and the implications for insurance loss modeling. The terminology regarding statistically insignificant components should also be reconsidered, as component removal through penalization does not necessarily imply statistical insignificance in the formal inferential sense.
-
-\tbr
-
-\end{enumerate}
-
-Overall, I find the proposed methodological framework promising. Further clarification of the penalized estimation procedure and additional numerical evidence would substantially strengthen the manuscript.
-
-\tbr
-
-\clearpage
-
-%% ==================================================================
 %% Reviewer A (source: CSAM-2026-186_1stReviewer_.pdf)
 %% ==================================================================
-\section{Response to Reviewer A}
-
 This is an interesting and well-motivated manuscript that extends size-biased mixture models to the multivariate setting. I particularly appreciate the unified treatment of several important classes of mixture models and the elegant derivations of various dependence measures. I believe that this work makes a significant contribution to the actuarial literature. I offer the following comments and suggestions in the hope of further improving the manuscript.
 
 \tbr
