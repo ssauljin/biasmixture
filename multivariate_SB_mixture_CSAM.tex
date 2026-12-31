@@ -35,7 +35,7 @@
 
 \title{A multivariate extension of size-biased mixtures and its estimation using a penalized EM algorithm}
 
-\author{Taehan Bae\footnote{Corresponding author: Department of Mathematics and Statistics, University of Regina, Regina, Saskatchewan, Canada. E-mail: taehan.bae@uregina.ca}\address[a]{Department of Mathematics and Statistics, University of Regina;}, Himchan Jeong\address[b]{Department of Statistics and Actuarial Science, Simon Fraser University}}
+\author{Taehan Bae\address[a]{Department of Mathematics and Statistics, University of Regina;}, Himchan Jeong\footnote{Corresponding author: Department of Statistics and Actuarial Science, Simon Fraser University, Burnaby, BC, Canada. E-mail: himchanj@sfu.ca}\address[b]{Department of Statistics and Actuarial Science, Simon Fraser University}}
 
 \begin{abstract}
 Finite mixtures have been among the most widely used approaches for modeling complex data drawn from a population composed of heterogeneous sub-populations. In particular for insurance loss modelling, several mixtures of weighted distributions such as Erlang mixture, size-biased Weibull mixture and size-biased truncated lognormal mixture, have gained popularity due to the weak-denseness property.
@@ -117,7 +117,7 @@ f_{u,v}(x, y; \bm{\a}^{(u,v)}, \bm{\theta}_u, \bm{\theta}_v) = \sum_{l = 1}^{M_u
 \end{equation}
 where
 \begin{multline*}
-\a^{(u,v)}_{l,m} = \sum_{i_1 = 1}^{M_1} \cdots \sum_{i_{u-1} = 1}^{M_{u-1}}\sum_{i_{u+1} = 1}^{M_{u+1}}\cdots \sum_{i_{v-1} = 1}^{M_{v-1}}\sum_{i_{v+1} = 1}^{M_{v+1}}\cdots \sum_{i_d = 1}^{M_d}\\
+\a^{(u,v)}_{l,m} = \sum_{i_1 = 1}^{M_1} \cdots \sum_{i_{u-1} = 1}^{M_{u-1}}\sum_{i_{u+1} = 1}^{M_{u+1}}\cdots \sum_{i_{v-1} = 1}^{M_{v-1}}\sum_{i_{v+1} = 1}^{M_{v+1}}\cdots \sum_{i_d = 1}^{M_d}
 \a_{i_1,\ldots,i_{u-1}, l, i_{u+1},\ldots, i_{v-1}, m, i_{v+1},\ldots, i_d}.
 \end{multline*}
 
