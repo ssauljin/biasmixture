@@ -1,0 +1,199 @@
+\documentclass{article}
+\usepackage{lmodern}
+\usepackage{natbib}
+\usepackage{bbm}
+\usepackage{booktabs}
+\usepackage{amssymb,amsmath}
+\bibliographystyle{abbrvnat}
+
+\usepackage{ifxetex,ifluatex}
+%\usepackage{xcolor}
+\usepackage[dvipsnames]{xcolor}
+\colorlet{LightRubineRed}{RubineRed!70!}
+\definecolor{BlueLUH}{cmyk}{1.0,0.7,0,0}
+\colorlet{DarkGreen}{green!50!black!100!white}
+
+\newcommand{\azure}[1]{\textcolor{azure}{#1}}
+\newcommand{\purple}[1]{\textcolor{purple}{#1}}
+\newcommand{\red}[1]{\textcolor{red}{#1}}
+
+\usepackage{setspace}
+\usepackage{bm}
+\onehalfspacing
+\definecolor{azure}{rgb}{0, 0.4, 0.8}
+\definecolor{crimson}{rgb}{0.8, 0.4, 0}
+\usepackage{multirow}
+\usepackage[]{natbib}
+%\bibliographystyle{apalike}
+
+\usepackage{fixltx2e} % provides \textsubscript
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else % if luatex or xelatex
+  \ifxetex
+    \usepackage{mathspec}
+  \else
+    \usepackage{fontspec}
+  \fi
+  \defaultfontfeatures{Ligatures=TeX,Scale=MatchLowercase}
+\fi
+% use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+% use microtype if available
+\IfFileExists{microtype.sty}{%
+\usepackage{microtype}
+\UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{unicode=true,
+            pdfborder={0 0 0},
+            breaklinks=true}
+\urlstyle{same}  % don't use monospace font for urls
+\usepackage{graphicx,grffile}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\IfFileExists{parskip.sty}{%
+\usepackage{parskip}
+}{% else
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+}
+\setlength{\emergencystretch}{3em}  % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{0}
+% Redefines (sub)paragraphs to behave more like sections
+\ifx\paragraph\undefined\else
+\let\oldparagraph\paragraph
+\renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+\let\oldsubparagraph\subparagraph
+\renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+%%% Use protect on footnotes to avoid problems with footnotes in titles
+\let\rmarkdownfootnote\footnote%
+\def\footnote{\protect\rmarkdownfootnote}
+
+%%% Change title format to be more compact
+\usepackage{titling}
+
+% Create subtitle command for use in maketitle
+\providecommand{\subtitle}[1]{
+  \posttitle{
+    \begin{center}\large#1\end{center}
+    }
+}
+
+\setlength{\droptitle}{-3em}
+
+  \title{Response to the comments on ``A multivariate extension of size-biased mixtures and its estimation using a penalized EM algorithm'' (CSAM-2026-186)}
+    \pretitle{\vspace{\droptitle}\centering\Large}
+  \posttitle{\par}
+    \author{}
+    \preauthor{}\postauthor{}
+    \date{}
+    \predate{}\postdate{}
+
+% Placeholder: replace each \tbr with \textcolor{blue}{...} or {\color{blue} ...}
+\newcommand{\tbr}{\textcolor{blue}{To be responded.}}
+
+\begin{document}
+\maketitle
+
+%% ==================================================================
+%% Editor (source: CSAM-2026-186_Editor_.pdf)
+%% ==================================================================
+\section{Response to the Editor}
+
+This manuscript presents an interesting extension of size-biased mixture models to the multivariate setting. I appreciate the unified methodological framework, the derivations of various dependence measures, and the application to insurance loss data. In addition to the constructive comments provided by the reviewer, I have the following methodological concerns and suggestions.
+
+\tbr
+
+{\large\textbf{Main concerns}:}
+
+\begin{enumerate}
+
+%% ---- Editor, Comment 1 ----
+\item I share the reviewer's concern regarding the mathematical validity of the penalized log-likelihood in Equation (4.2). In particular, it is unclear whether the proposed mixture weight update constitutes a valid maximization of the corresponding Q-function when the expected component membership count is smaller than the penalty threshold. The authors should provide further mathematical justification for the proposed component elimination procedure and clarify the convergence properties of the resulting algorithm.
+
+\tbr
+
+%% ---- Editor, Comment 2 ----
+\item Given that the penalized EM algorithm is one of the main methodological contributions of this manuscript, I believe a simulation study would be valuable. Although Section 5 presents simulated observations from the fitted models, these do not directly evaluate the performance of the proposed estimation procedure. A simulation study considering a few representative scenarios with known parameter values, different sample sizes, and varying numbers of mixture components would help demonstrate parameter recovery and the effectiveness of the penalization procedure. A comparison with the classical EM algorithm would also be informative.
+
+\tbr
+
+%% ---- Editor, Comment 3 ----
+\item The results in Table 4 deserve further discussion. All three proposed models underestimate the empirical Spearman's rho and Kendall's tau, with the SBtLN model exhibiting the largest discrepancy despite having the lowest BIC. Given the emphasis on multivariate dependence modeling, it would be helpful to discuss the potential reasons for these discrepancies and the trade-off between model parsimony and dependence modeling performance. A more quantitative comparison with the copula-based models, if feasible, would also strengthen the empirical application.
+
+\tbr
+
+%% ---- Editor, Comment 4 ----
+\item Several parameter update equations in Section 4.1 appear to contain inconsistencies in the summation over observations. For example, the denominator of the Erlang scale parameter update contains a factor of n while retaining an unsummed observation index. The authors should carefully verify these expressions and ensure that they are consistent with the numerical implementation. In addition, the convergence criterion in Algorithm 1 should consider changes in the mixture weights, particularly because component selection is a primary objective of the proposed algorithm.
+
+\tbr
+
+%% ---- Editor, Comment 5 ----
+\item I would encourage the authors to expand the discussion of the practical limitations of the proposed framework, particularly its asymptotic upper-tail independence and the implications for insurance loss modeling. The terminology regarding statistically insignificant components should also be reconsidered, as component removal through penalization does not necessarily imply statistical insignificance in the formal inferential sense.
+
+\tbr
+
+\end{enumerate}
+
+Overall, I find the proposed methodological framework promising. Further clarification of the penalized estimation procedure and additional numerical evidence would substantially strengthen the manuscript.
+
+\tbr
+
+\clearpage
+
+%% ==================================================================
+%% Reviewer A (source: CSAM-2026-186_1stReviewer_.pdf)
+%% ==================================================================
+\section{Response to Reviewer A}
+
+This is an interesting and well-motivated manuscript that extends size-biased mixture models to the multivariate setting. I particularly appreciate the unified treatment of several important classes of mixture models and the elegant derivations of various dependence measures. I believe that this work makes a significant contribution to the actuarial literature. I offer the following comments and suggestions in the hope of further improving the manuscript.
+
+\tbr
+
+{\large\textbf{Comments}:}
+
+\begin{enumerate}
+
+%% ---- Reviewer A, Comment 1 ----
+\item The manuscript employs size-biased distributions as the basic building blocks of finite mixture models. What are the advantages of using size-biased distributions over conventional component distributions?
+
+\tbr
+
+%% ---- Reviewer A, Comment 2 ----
+\item The motivation for introducing left truncation in the size-biased lognormal mixture deserves further explanation, particularly in the context of the empirical application.
+
+\tbr
+
+%% ---- Reviewer A, Comment 3 ----
+\item I wonder about the usefulness of size biasing in the lognormal case. While left truncation may serve a useful modeling purpose, size biasing a lognormal distribution simply results in another lognormal distribution with a shifted location parameter. This property also holds under fixed left truncation. It would therefore be helpful to clarify the advantages of this particular parametrization over a conventional lognormal mixture.
+
+\tbr
+
+%% ---- Reviewer A, Comment 4 ----
+\item What motivates the use of a lattice structure over a conventional multivariate finite mixture specification? It appears that this structure leads to some elegant expressions for dependence measures, as presented in Section 3. Are there any additional advantages?
+
+\tbr
+
+%% ---- Reviewer A, Comment 5 ----
+\item I have a more substantive concern regarding the mathematical validity of the proposed penalized EM algorithm. As any mixture weight $\alpha_j$ approaches zero, the penalty function $\sum_j \log \alpha_j$ diverges to $-\infty$, while the ordinary log-likelihood may remain finite. Consequently, the penalized log-likelihood in Equation (4.2) appears to be unbounded above, suggesting that the optimization problem, as currently formulated, is mathematically ill-posed. I would appreciate it if the authors could carefully examine this issue and provide a rigorous mathematical justification for the proposed estimation procedure.
+
+\tbr
+
+\end{enumerate}
+
+\end{document}
